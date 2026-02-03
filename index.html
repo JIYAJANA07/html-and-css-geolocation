@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triangle Geo Locator</title>
+     <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <div class="triangles-background"></div>
+
+    <div class="card">
+        <button onclick="getLocation()">FIND ME</button>
+        <div id="loc"></div>
+    </div>
+
+    <script>
+        const bg = document.querySelector('.triangles-background');
+        
+        function animateBackground() {
+            
+            const x1 = Math.floor(Math.random() * 100);
+            const y1 = Math.floor(Math.random() * 100);
+            
+            const x2 = Math.floor(Math.random() * 100);
+            const y2 = Math.floor(Math.random() * 100);
+            
+            const x3 = Math.floor(Math.random() * 100);
+            const y3 = Math.floor(Math.random() * 100);
+
+            
+            bg.style.setProperty('--p1', `${x1}% ${y1}%`);
+            bg.style.setProperty('--p2', `${x2}% ${y2}%`);
+            bg.style.setProperty('--p3', `${x3}% ${y3}%`);
+            bg.style.setProperty('--op', '1'); 
+        }
+
+       
+        animateBackground();
+        setInterval(animateBackground, 4000);
+
+
+       
+        const locElement = document.getElementById("loc");
+
+        function getLocation() {
+            locElement.innerHTML = "Locating...";
+            
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                locElement.innerHTML = "Geolocation is not supported.";
+            }
+        }
+
+        function showPosition(position) {
+            const lat = position.coords.latitude.toFixed(4);
+            const long = position.coords.longitude.toFixed(4);
+            
+            locElement.innerHTML = `
+                <span class="coord-box">Lat: <strong>${lat}</strong></span>
+                <span class="coord-box">Long: <strong>${long}</strong></span>
+            `;
+        }
+
+        function showError(error) {
+            locElement.innerHTML = "Unable to retrieve location.";
+        }
+    </script>
+
+</body>
+</html>
